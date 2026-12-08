@@ -1,0 +1,39 @@
+KEYLENS VERIFICATION
+
+The executable includes two explicit test modes. They are not run during normal use.
+
+Self-tests:
+  KeyLens.exe --self-test "C:\full\path\self-test.txt"
+
+Interactive integration tests:
+  KeyLens.exe --integration-test "C:\full\path\empty-test-folder"
+
+Use a fresh, empty test folder for each integration run. Quit a normal KeyLens
+instance first, so its global shortcuts do not conflict with the test instance.
+The integration test opens its own practice window and uses synthetic keystrokes
+only when that window is active. Do not interact with other apps during the test.
+The test closes its own windows when finished. It writes its report, practice
+markers, and a screenshot in the supplied folder.
+
+Coverage:
+- Unique, prefix-free labels through 1,500 controls.
+- Grid coverage without overlap, including negative monitor coordinates.
+- XML worker requests with Unicode names and negative coordinates.
+- Correct x64 native input structure layout.
+- Real global-hotkey activation and an overlay that preserves app focus.
+- Button invocation, text-field focus and subsequent typing, checkbox toggling.
+- Repeated selections without reopening hint mode, with stable labels.
+- Persistent hints after maximizing/restoring and after dynamic button actions.
+- Optional single-choice behavior when persistence is disabled in settings.
+- Caption labels placed outside the window buttons at 100%, 125%, 150% and 200%
+  scaling, including a display with negative screen coordinates.
+- Rejection of removed or replaced controls and foreground-window changes.
+- Automatic detection of controls appearing and disappearing.
+- Preservation of labels for controls that remain in the page.
+- Escape cancellation without leaking hint letters into a field.
+- Grid zoom followed by a real left click at the selected point.
+
+Limits of verification:
+The interactive test uses a separate Windows Forms practice process on the build
+machine. It is not a compatibility certification for all Windows apps, browser
+engines, display scaling configurations, keyboard layouts, or protected windows.

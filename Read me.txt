@@ -1,0 +1,115 @@
+KEYLENS 0.2
+Keyboard hints for Windows
+
+GET STARTED
+
+1. Open KeyLens.exe. No installation is required.
+2. Select "Open practice window" to try buttons, text fields and changing controls.
+3. In the window you want to use, press Ctrl + Alt + Space.
+4. Type the letter label shown beside a control. Do not hold Ctrl while typing it.
+5. After a button action, hints refresh automatically so you can select again.
+   Selecting a text field hides hints so you can type. Esc leaves hint mode.
+
+KeyLens stays in the notification area when its guide is closed. Choose "Run in
+background" to dismiss the guide. Ctrl + Alt + K brings it back. To exit, choose
+Quit in the guide or right-click the KeyLens notification icon and choose Quit.
+
+SHORTCUTS
+
+Ctrl + Alt + Space     Show or cancel hints for the active window.
+Ctrl + Alt + G         Open grid mode for the active window.
+Ctrl + Alt + K         Open help and settings.
+
+While hints are visible:
+  Letter labels       Activate a button, select a tab/item, toggle a checkbox,
+                      expand a combo box, or focus a text field.
+  Esc                 Cancel hints.
+  Backspace           Remove the last letter of an unfinished label.
+  F5                  Refresh the detected controls.
+  Space               Switch to grid mode.
+
+You can change the main activation shortcut in help and settings. The app checks
+whether the chosen shortcut is already registered by another app.
+
+Hints stay open after button actions by default. Turn off "Keep hints open after
+button actions" in help and settings if you prefer one selection per activation.
+Choose Small, Medium or Large under "Hint size". Small is the new default.
+Caption-button labels sit below minimize, maximize/restore and close so the
+buttons' icons remain visible. Other labels prefer space beside their controls.
+
+GRID MODE
+
+Use grid mode when an app does not expose its controls to Windows accessibility.
+Type a region's letter to zoom into it. Repeat for a smaller region. The white
+crosshair marks the exact position that will receive a left click.
+
+Enter                 Click at the crosshair and leave grid mode.
+Arrow keys            Move the crosshair by one screen pixel.
+Shift + arrow keys    Move the crosshair by ten screen pixels.
+Backspace             Go back one zoom level.
+Esc                   Cancel without clicking.
+
+Grid mode moves the actual mouse pointer and sends a left click. You do not need
+to touch a mouse. It does not interpret the content under the crosshair.
+
+CHANGING PAGES
+
+KeyLens scans the current window each time you open hints. While hints are open,
+it checks for changes roughly every two seconds, keeping existing labels where
+possible. Refreshing pauses while you enter a multi-letter label. Before acting,
+KeyLens checks the control's identity and whether it is still visible and enabled.
+Moving, resizing, maximizing or restoring the current window refreshes the hints.
+When a button action changes the active window, persistent hints scan the new
+window. Switching to another app yourself cancels hints.
+
+Appearance: small mint labels on a transparent overlay, with a compact status bar.
+This version uses translucent badges; it does not apply background blur.
+
+REQUIREMENTS AND CURRENT LIMITS
+
+- Windows 10 or 11, x64, with .NET Framework 4.8. The required framework is present
+  on the computer where this build was created.
+- Detection depends on the other app's accessibility support. Custom graphics,
+  some browser content and menus, games and remote desktops may need grid mode.
+- This is an ordinary desktop app. Administrator apps, UAC prompts, the lock screen
+  and other protected desktops are outside this build's supported scope.
+- Grid mode provides a single left click. Right-clicking and dragging are not
+  implemented in this first version.
+- The active window is the scope. Off-screen controls need scrolling before they
+  can receive hints. Detection is capped at 1,500 controls per scan.
+- Labels use A-Z virtual keys. Non-Latin layouts and third-party keyboard tools
+  may need an English layout or a different activation shortcut.
+- If another app takes too long to answer, KeyLens offers grid mode. If an action
+  times out, check the target app before repeating the action.
+- During a short activation, wait for the next hints or for the overlay to disappear
+  before typing. Text fields and controls selected for keyboard focus leave hint
+  mode. This prevents hint letters from being typed into a field.
+
+LOCAL FILES
+
+Settings: %LOCALAPPDATA%\KeyLens\settings.xml
+Temporary control metadata: %LOCALAPPDATA%\KeyLens\Temp
+Temporary worker files are removed after each request when possible. The app does
+not save ordinary typing, send network requests, or add itself to Windows startup.
+
+BUILD AND SOURCE
+
+The GitHub repository contains the complete C# implementation and build scripts:
+  https://github.com/kweethite/keylens
+
+The app uses Windows Forms, Windows UI Automation, and Win32 keyboard/window APIs.
+Accessibility work runs in a separate, time-limited process so a stalled provider
+does not freeze the overlay. The executable includes its own worker modes.
+
+To rebuild from PowerShell in the repository's root folder, run:
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+
+The compiled app is written to bin\KeyLens.exe. Add -Package to the build command
+to also create a portable ZIP in artifacts. See BUILDING.md in the repository
+for setup requirements, test commands and troubleshooting.
+
+This command permits the build script in that PowerShell process only. It does
+not change the computer's persistent execution policy. No NuGet packages or
+downloaded SDK are required; the build uses the installed .NET Framework compiler.
+
+See source\TESTING.txt in the repository for verification details.

@@ -1,0 +1,17 @@
+/bin/
+/artifacts/
+/test-results/
+/.vs/
+/.idea/
+*.exe
+*.dll
+*.pdb
+*.user
+*.suo
+*.log
+*.tmp
+.env
+.env.*
+settings.xml
+Thumbs.db
+Desktop.ini
